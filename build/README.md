@@ -35,7 +35,7 @@ For the single job whose ID ends in `PUBLISH` (expected:
 
    ```yaml
    permissions:
-     contents: read
+     contents: write
      packages: write
      id-token: write
    ```
@@ -50,7 +50,8 @@ For the single job whose ID ends in `PUBLISH` (expected:
    The job-level gate is the security boundary. On a pull request (including
    forks and Dependabot) or any future non-push trigger
    (`pull_request_target`, `workflow_dispatch`, ...) the job is skipped, so
-   `id-token: write` and `packages: write` never reach PR-controlled code.
+   `contents: write`, `id-token: write`, and `packages: write` never reach
+   PR-controlled code.
    `push` is used instead of a negative `!= 'pull_request'` gate because the
    workflow currently triggers only on `push` and `pull_request`: the positive
    form covers branch pushes and `bump-*` tag pushes and fails closed for

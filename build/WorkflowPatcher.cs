@@ -44,7 +44,7 @@ public static class WorkflowPatcher
     private static readonly string[] ExpectedPermissions =
     [
         "    permissions:",
-        "      contents: read",
+        "      contents: write",
         "      packages: write",
         "      id-token: write"
     ];
