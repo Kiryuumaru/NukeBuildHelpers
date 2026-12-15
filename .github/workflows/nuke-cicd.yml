@@ -670,7 +670,7 @@ jobs:
     name: Publish - nuke_build_helpers (NukeBuildHelpersPublish)
     runs-on: ${{ fromJson(needs.PRE_SETUP.outputs.NUKE_PRE_SETUP_NUKEBUILDHELPERSPUBLISH_RUNS_ON) }}
     permissions:
-      contents: read
+      contents: write
       packages: write
       id-token: write
     steps:
